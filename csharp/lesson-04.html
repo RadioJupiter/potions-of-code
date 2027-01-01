@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potion Maths: Operators · Potions of Code</title>
+<meta name="description" content="A cozy, Harry Potter-inspired study site that teaches C# and TypeScript from zero, explaining every word and symbol.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctext%20y%3D%2226%22%20font-size%3D%2226%22%3E%F0%9F%95%AF%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E">
+</head>
+<body data-lesson="cs-04">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="snape-explaining" viewBox="0 0 200 240">
+    <g class="snape">
+      <!-- robe body -->
+      <path d="M62 150 Q100 138 138 150 L160 232 Q100 244 40 232 Z" fill="#1b1b22" stroke="#0c0c10" stroke-width="2"/>
+      <path d="M92 150 L100 176 L108 150 Z" fill="#f4efe6"/>
+      <circle cx="100" cy="184" r="2.5" fill="#3a3a44"/><circle cx="100" cy="196" r="2.5" fill="#3a3a44"/><circle cx="100" cy="208" r="2.5" fill="#3a3a44"/>
+      <!-- left arm holding wand up -->
+      <path d="M64 156 Q40 160 34 134" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <circle cx="33" cy="130" r="8" fill="#f1d3b8"/>
+      <path d="M33 128 L22 84" stroke="#5a3a22" stroke-width="4" stroke-linecap="round"/>
+      <path d="M22 84 l-3 -6 l6 1 l1 -6 l3 5 l6 -2 l-3 5 l4 4 l-6 1 l0 5 l-4 -3 l-4 3 z" fill="#ffd76a" opacity=".9"/>
+      <!-- right arm -->
+      <path d="M136 156 Q156 176 150 196" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <circle cx="150" cy="198" r="8" fill="#f1d3b8"/>
+      <!-- cauldron -->
+      <ellipse cx="150" cy="206" rx="22" ry="6" fill="#3a3a44"/>
+      <path d="M128 206 Q130 232 150 232 Q170 232 172 206 Z" fill="#2a2a33" stroke="#111" stroke-width="1.5"/>
+      <ellipse cx="150" cy="206" rx="17" ry="4" fill="#6fcf7a"/>
+      <circle cx="146" cy="200" r="3" fill="#9be8a3" opacity=".8"/><circle cx="155" cy="196" r="2" fill="#9be8a3" opacity=".7"/>
+      <!-- hair back -->
+      <path d="M44 96 Q40 30 100 26 Q160 30 156 96 L160 170 Q146 176 138 166 L134 110 L66 110 L62 166 Q54 176 40 170 Z" fill="#141418"/>
+      <!-- neck -->
+      <rect x="90" y="128" width="20" height="22" rx="6" fill="#e8c4a6"/>
+      <!-- face -->
+      <ellipse cx="100" cy="92" rx="42" ry="44" fill="#f4d9c2"/>
+      <!-- hair curtain front -->
+      <path d="M56 92 Q52 40 100 38 Q148 40 144 92 L140 150 Q132 156 128 146 L124 84 Q112 70 100 72 Q88 70 76 84 L72 146 Q68 156 60 150 Z" fill="#141418"/>
+      <path d="M70 60 Q84 46 100 48" stroke="#34343e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- brows: one raised -->
+      <path d="M76 86 Q84 82 92 86" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M108 80 Q116 74 124 80" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- eyes -->
+      <ellipse cx="84" cy="96" rx="6" ry="7" fill="#1b1b22"/><circle cx="86" cy="93" r="2" fill="#fff"/>
+      <ellipse cx="116" cy="95" rx="6" ry="7" fill="#1b1b22"/><circle cx="118" cy="92" r="2" fill="#fff"/>
+      <!-- nose -->
+      <path d="M100 100 Q96 110 101 112" stroke="#c99b7c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- mouth: small talking -->
+      <ellipse cx="100" cy="121" rx="5" ry="4" fill="#7a3b3b"/>
+      <!-- blush -->
+      <ellipse cx="72" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".55"/><ellipse cx="128" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".55"/>
+    </g>
+  </symbol>
+
+  <symbol id="snape-why" viewBox="0 0 200 240">
+    <g class="snape">
+      <path d="M62 150 Q100 138 138 150 L160 232 Q100 244 40 232 Z" fill="#1b1b22" stroke="#0c0c10" stroke-width="2"/>
+      <path d="M92 150 L100 176 L108 150 Z" fill="#f4efe6"/>
+      <circle cx="100" cy="184" r="2.5" fill="#3a3a44"/><circle cx="100" cy="196" r="2.5" fill="#3a3a44"/><circle cx="100" cy="208" r="2.5" fill="#3a3a44"/>
+      <path d="M64 156 Q48 176 60 190" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <!-- arm to chin -->
+      <path d="M136 156 Q150 170 124 132" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <circle cx="118" cy="130" r="8" fill="#f1d3b8"/>
+      <!-- cauldron on floor -->
+      <ellipse cx="44" cy="214" rx="20" ry="5" fill="#3a3a44"/>
+      <path d="M24 214 Q26 236 44 236 Q62 236 64 214 Z" fill="#2a2a33"/>
+      <ellipse cx="44" cy="214" rx="15" ry="3.5" fill="#b58cff"/>
+      <circle cx="40" cy="207" r="2.5" fill="#d3b8ff" opacity=".8"/>
+      <path d="M44 96 Q40 30 100 26 Q160 30 156 96 L160 170 Q146 176 138 166 L134 110 L66 110 L62 166 Q54 176 40 170 Z" fill="#141418"/>
+      <rect x="90" y="128" width="20" height="22" rx="6" fill="#e8c4a6"/>
+      <ellipse cx="100" cy="92" rx="42" ry="44" fill="#f4d9c2"/>
+      <path d="M56 92 Q52 40 100 38 Q148 40 144 92 L140 150 Q132 156 128 146 L124 84 Q112 70 100 72 Q88 70 76 84 L72 146 Q68 156 60 150 Z" fill="#141418"/>
+      <path d="M70 60 Q84 46 100 48" stroke="#34343e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- brows puzzled -->
+      <path d="M76 80 Q84 76 92 82" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M108 84 Q116 80 124 84" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="84" cy="96" rx="6.5" ry="7.5" fill="#1b1b22"/><circle cx="86" cy="93" r="2.2" fill="#fff"/>
+      <ellipse cx="116" cy="96" rx="6.5" ry="7.5" fill="#1b1b22"/><circle cx="118" cy="93" r="2.2" fill="#fff"/>
+      <path d="M100 100 Q96 110 101 112" stroke="#c99b7c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M94 122 Q100 118 106 122" stroke="#7a3b3b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="72" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".55"/><ellipse cx="128" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".55"/>
+      <!-- question mark -->
+      <text x="160" y="52" font-family="Georgia, serif" font-size="34" font-weight="bold" fill="#d4af37">?</text>
+    </g>
+  </symbol>
+
+  <symbol id="snape-obviously" viewBox="0 0 200 240">
+    <g class="snape">
+      <path d="M62 150 Q100 138 138 150 L160 232 Q100 244 40 232 Z" fill="#1b1b22" stroke="#0c0c10" stroke-width="2"/>
+      <path d="M92 150 L100 176 L108 150 Z" fill="#f4efe6"/>
+      <circle cx="100" cy="184" r="2.5" fill="#3a3a44"/><circle cx="100" cy="196" r="2.5" fill="#3a3a44"/><circle cx="100" cy="208" r="2.5" fill="#3a3a44"/>
+      <!-- arms crossed -->
+      <path d="M62 160 Q100 186 140 168" stroke="#14141a" stroke-width="15" stroke-linecap="round" fill="none"/>
+      <path d="M138 160 Q100 190 60 172" stroke="#1f1f27" stroke-width="15" stroke-linecap="round" fill="none"/>
+      <ellipse cx="150" cy="222" rx="18" ry="5" fill="#3a3a44"/>
+      <path d="M132 222 Q134 238 150 238 Q166 238 168 222 Z" fill="#2a2a33"/>
+      <ellipse cx="150" cy="222" rx="13" ry="3" fill="#6fcf7a"/>
+      <path d="M44 96 Q40 30 100 26 Q160 30 156 96 L160 170 Q146 176 138 166 L134 110 L66 110 L62 166 Q54 176 40 170 Z" fill="#141418"/>
+      <rect x="90" y="128" width="20" height="22" rx="6" fill="#e8c4a6"/>
+      <ellipse cx="100" cy="92" rx="42" ry="44" fill="#f4d9c2"/>
+      <path d="M56 92 Q52 40 100 38 Q148 40 144 92 L140 150 Q132 156 128 146 L124 84 Q112 70 100 72 Q88 70 76 84 L72 146 Q68 156 60 150 Z" fill="#141418"/>
+      <path d="M70 60 Q84 46 100 48" stroke="#34343e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- flat brows -->
+      <path d="M76 86 L92 88" stroke="#141418" stroke-width="3" stroke-linecap="round"/>
+      <path d="M108 88 L124 86" stroke="#141418" stroke-width="3" stroke-linecap="round"/>
+      <!-- half-lidded eyes -->
+      <path d="M78 96 Q84 92 90 96 L90 99 Q84 103 78 99 Z" fill="#1b1b22"/>
+      <path d="M110 96 Q116 92 122 96 L122 99 Q116 103 110 99 Z" fill="#1b1b22"/>
+      <path d="M77 95 L91 95" stroke="#141418" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M109 95 L123 95" stroke="#141418" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M100 100 Q96 110 101 112" stroke="#c99b7c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M93 121 L107 121" stroke="#7a3b3b" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="72" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".45"/><ellipse cx="128" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".45"/>
+    </g>
+  </symbol>
+
+  <symbol id="snape-proud" viewBox="0 0 200 240">
+    <g class="snape">
+      <path d="M62 150 Q100 138 138 150 L160 232 Q100 244 40 232 Z" fill="#1b1b22" stroke="#0c0c10" stroke-width="2"/>
+      <path d="M92 150 L100 176 L108 150 Z" fill="#f4efe6"/>
+      <circle cx="100" cy="184" r="2.5" fill="#3a3a44"/><circle cx="100" cy="196" r="2.5" fill="#3a3a44"/><circle cx="100" cy="208" r="2.5" fill="#3a3a44"/>
+      <!-- arms folded behind / hands on hips -->
+      <path d="M64 156 Q46 170 58 186" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M136 156 Q154 170 142 186" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <circle cx="58" cy="188" r="7" fill="#f1d3b8"/><circle cx="142" cy="188" r="7" fill="#f1d3b8"/>
+      <path d="M44 96 Q40 30 100 26 Q160 30 156 96 L160 170 Q146 176 138 166 L134 110 L66 110 L62 166 Q54 176 40 170 Z" fill="#141418"/>
+      <rect x="90" y="128" width="20" height="22" rx="6" fill="#e8c4a6"/>
+      <ellipse cx="100" cy="92" rx="42" ry="44" fill="#f4d9c2"/>
+      <path d="M56 92 Q52 40 100 38 Q148 40 144 92 L140 150 Q132 156 128 146 L124 84 Q112 70 100 72 Q88 70 76 84 L72 146 Q68 156 60 150 Z" fill="#141418"/>
+      <path d="M70 60 Q84 46 100 48" stroke="#34343e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M76 84 Q84 80 92 84" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M108 84 Q116 80 124 84" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- happy closed eyes -->
+      <path d="M78 98 Q84 91 90 98" stroke="#1b1b22" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M110 98 Q116 91 122 98" stroke="#1b1b22" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M100 100 Q96 110 101 112" stroke="#c99b7c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- tiny smile, trying not to -->
+      <path d="M92 119 Q100 127 108 119" stroke="#7a3b3b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="72" cy="110" rx="7" ry="4" fill="#f2a6a0" opacity=".7"/><ellipse cx="128" cy="110" rx="7" ry="4" fill="#f2a6a0" opacity=".7"/>
+      <!-- sparkles -->
+      <path d="M30 60 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#ffd76a"/>
+      <path d="M170 80 l1.5 4.5 l4.5 1.5 l-4.5 1.5 l-1.5 4.5 l-1.5 -4.5 l-4.5 -1.5 l4.5 -1.5 z" fill="#ffd76a"/>
+      <!-- little cauldron peeking -->
+      <ellipse cx="166" cy="214" rx="18" ry="5" fill="#3a3a44"/>
+      <path d="M148 214 Q150 234 166 234 Q182 234 184 214 Z" fill="#2a2a33"/>
+      <ellipse cx="166" cy="214" rx="13" ry="3" fill="#ffd76a"/>
+    </g>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="bar"><a class="brand" href="../index.html"><span class="flame" aria-hidden="true">🕯️</span> Potions of Code</a><a class="points-pill" href="../progress.html" aria-label="House points"><span aria-hidden="true">⏳</span> <span data-house-name>Unsorted</span>: <span data-points>0</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Great Hall</a></li><li><a href="../how-code-works.html">How Code Works</a></li><li><a href="../symbols.html">Symbol Sorting Hat</a></li><li><a href="../csharp/index.html" aria-current="page">C# Dungeon</a></li><li><a href="../typescript/index.html">TypeScript Tower</a></li><li><a href="../translate.html">Translate It!</a></li><li><a href="../compare.html">C# vs TypeScript</a></li><li><a href="../spellbook.html">Spellbook</a></li><li><a href="../progress.html">House Points</a></li></ul></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="../index.html">Great Hall</a> › <a href="index.html">The C# Dungeon</a> › Potion Maths: Operators</p><div class="lesson-head"><span class="tag cs">The C# Dungeon · Lesson 4</span></div><h1>Potion Maths: Operators</h1><div class="snape-says explaining"><div class="portrait"><svg viewBox="0 0 200 240" role="img" aria-label="Cute chibi Professor Snape, explaining"><use href="#snape-explaining"/></svg></div><div class="bubble"><span class="who">Professor Snape</span><p>Potion making is measuring, comparing and combining. Code does the same with operators.</p></div></div><div class="note"><strong>In this lesson you will learn:</strong><ul><li>Arithmetic operators</li><li>Comparison operators</li><li>Logic operators</li></ul></div><div class="translate" data-code-id="4"><div class="codehead"><span>C#</span><span class="code-actions"><button type="button" data-copy>Copy</button><a href="https://dotnetfiddle.net/" target="_blank" rel="noopener">Try on .NET Fiddle</a></span></div><table><thead><tr><th scope="col">Code</th><th scope="col">In English</th></tr></thead><tbody>
+<tr><td class="code">int a = 7;</td><td class="eng">a gets 7.</td></tr>
+<tr><td class="code">int b = 2;</td><td class="eng">b gets 2.</td></tr>
+<tr><td class="code">Console.WriteLine(a + b);</td><td class="eng">Show a plus b: 9.</td></tr>
+<tr><td class="code">Console.WriteLine(a - b);</td><td class="eng">Show a minus b: 5.</td></tr>
+<tr><td class="code">Console.WriteLine(a * b);</td><td class="eng">Show a times b: 14.</td></tr>
+<tr><td class="code">Console.WriteLine(a / b);</td><td class="eng">Show a divided by b, whole numbers, so the remainder is dropped: 3.</td></tr>
+<tr><td class="code">Console.WriteLine(a % b);</td><td class="eng">Show the remainder of a divided by b: 1.</td></tr>
+<tr><td class="code">Console.WriteLine(a &gt; b);</td><td class="eng">Ask: is a greater than b? Show True.</td></tr>
+<tr><td class="code">Console.WriteLine(a == b);</td><td class="eng">Ask: is a equal to b? Show False.</td></tr>
+<tr><td class="code">Console.WriteLine(a &gt; b &amp;&amp; b &gt; 0);</td><td class="eng">Ask: is a greater than b AND b greater than 0? Both yes, so True.</td></tr>
+</tbody></table>
+<div class="output">9
+5
+14
+3
+1
+True
+False
+True</div></div><section class="term" id="term-operator" aria-labelledby="term-operator-h"><h3 id="term-operator-h">Operator</h3><div class="facet why-name"><h4>📜 Where the word comes from</h4><p>From Latin <em>operari</em>, “to work”. An operator is a symbol that does work on values, such as <code class="inline">+</code> adding two numbers. The values it works on are called <strong>operands</strong>.</p></div><div class="facet kid"><h4>🧸 Like you are five</h4><p>A kitchen tool. The plus sign is like a spoon that mixes two numbers into their sum.</p></div><div class="facet hogwarts"><h4>🏰 At Hogwarts</h4><p>A stirring rod: it does something to the ingredients you give it.</p></div></section>
+<section class="term" id="term-expression" aria-labelledby="term-expression-h"><h3 id="term-expression-h">Expression</h3><div class="facet why-name"><h4>📜 Where the word comes from</h4><p>From Latin <em>exprimere</em>, “to press out”. In maths and code, an expression is a combination of values and operators that works out to a value, like <code class="inline">a + b</code>, which works out to 9.</p></div><div class="facet kid"><h4>🧸 Like you are five</h4><p>A sum waiting to be worked out. “3 + 4” is an expression; it turns into 7.</p></div><div class="facet hogwarts"><h4>🏰 At Hogwarts</h4><p>A mixture before it settles: once stirred, it becomes one result.</p></div></section>
+<section class="term" id="term-comparison-operator" aria-labelledby="term-comparison-operator-h"><h3 id="term-comparison-operator-h">Comparison operator</h3><div class="facet why-name"><h4>📜 Where the word comes from</h4><p>To compare is to examine things side by side. Comparison operators ask questions like “greater than?” and always answer true or false.</p></div><div class="facet kid"><h4>🧸 Like you are five</h4><p>A see-saw that tells you which side is heavier, or whether they balance.</p></div><div class="facet hogwarts"><h4>🏰 At Hogwarts</h4><p>A magical scale that answers “is this heavier?” with yes or no.</p></div><h4>The real code</h4><div class="translate" data-code-id="0"><div class="codehead"><span>C#</span><span class="code-actions"><button type="button" data-copy>Copy</button><a href="https://dotnetfiddle.net/" target="_blank" rel="noopener">Try on .NET Fiddle</a></span></div><table><thead><tr><th scope="col">Code</th><th scope="col">In English</th></tr></thead><tbody>
+<tr><td class="code">Console.WriteLine(5 &gt; 3);</td><td class="eng">Is 5 greater than 3? True.</td></tr>
+<tr><td class="code">Console.WriteLine(5 &lt; 3);</td><td class="eng">Is 5 less than 3? False.</td></tr>
+<tr><td class="code">Console.WriteLine(5 &gt;= 5);</td><td class="eng">Is 5 greater than or equal to 5? True.</td></tr>
+<tr><td class="code">Console.WriteLine(5 &lt;= 4);</td><td class="eng">Is 5 less than or equal to 4? False.</td></tr>
+<tr><td class="code">Console.WriteLine(5 != 4);</td><td class="eng">Is 5 not equal to 4? True.</td></tr>
+</tbody></table>
+<div class="output">True
+False
+True
+False
+True</div></div></section><details class="why"><summary>But why? Why does <code class="inline">7 / 2</code>give <code class="inline">3</code>?</summary><p>Both are ints, so C# does integer division and drops the fraction. Use <code class="inline">7 / 2.0</code>or <code class="inline">7.0 / 2</code>to get 3.5.</p></details>
+<details class="why"><summary>But why? What is the order of operations?</summary><p>The same as in maths: <code class="inline">*</code>, <code class="inline">/</code>and <code class="inline">%</code>happen before <code class="inline">+</code>and <code class="inline">-</code>. <code class="inline">2 + 3 * 4</code>is 14, not 20. Use parentheses to change the order: <code class="inline">(2 + 3) * 4</code>is 20.</p></details>
+<details class="why"><summary>But why? What does <code class="inline">!</code>do with <code class="inline">&amp;&amp;</code>?</summary><p><code class="inline">!</code>means “not”. <code class="inline">!(a &gt; b)</code>is true when “a &gt; b” is false. You can combine them: <code class="inline">!hasWand || isBrave</code>.</p></details><h2>Before you go</h2><div class="snape-says proud"><div class="portrait"><svg viewBox="0 0 200 240" role="img" aria-label="Cute chibi Professor Snape, looking secretly proud"><use href="#snape-proud"/></svg></div><div class="bubble"><span class="who">Professor Snape</span><p>Operators do work on values. Comparisons answer yes or no.</p></div></div><section aria-labelledby="quiz-h"><h2 id="quiz-h">🧪 Quiz: test your potion</h2><div class="quiz">
+<fieldset><legend>1. What is <code class="inline">7 % 3</code>?</legend>
+<label><input type="radio" name="cs-04-q0" value="0"> <span>2</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>7 / 3 is 2 with a remainder. % gives the remainder, not the quotient.</p>
+<label><input type="radio" name="cs-04-q0" value="1" data-correct> <span>1</span></label>
+<p class="explain" hidden><strong>Correct. </strong>Yes. 3 fits into 7 twice (6), and 1 is left over.</p>
+<label><input type="radio" name="cs-04-q0" value="2"> <span>2.33</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>% is not division; it gives the remainder.</p></fieldset>
+<fieldset><legend>2. What is <code class="inline">2 + 3 * 4</code>?</legend>
+<label><input type="radio" name="cs-04-q1" value="0"> <span>20</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>That would be (2 + 3) * 4. Multiplication happens first.</p>
+<label><input type="radio" name="cs-04-q1" value="1" data-correct> <span>14</span></label>
+<p class="explain" hidden><strong>Correct. </strong>Yes. 3 * 4 = 12, plus 2 = 14.</p>
+<label><input type="radio" name="cs-04-q1" value="2"> <span>24</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>Nothing here multiplies everything.</p></fieldset>
+<fieldset><legend>3. What does <code class="inline">&amp;&amp;</code> mean?</legend>
+<label><input type="radio" name="cs-04-q2" value="0" data-correct> <span>And: both sides must be true.</span></label>
+<p class="explain" hidden><strong>Correct. </strong>Yes.</p>
+<label><input type="radio" name="cs-04-q2" value="1"> <span>Or: at least one side must be true.</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>That is <code class="inline">||</code>.</p>
+<label><input type="radio" name="cs-04-q2" value="2"> <span>Not.</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>Not is <code class="inline">!</code>.</p></fieldset>
+<button type="button" class="btn" data-check-quiz>Check my answers</button><p class="quiz-result" role="status" tabindex="-1"></p></div></section><section class="practice" data-practice aria-labelledby="practice-h"><h2 id="practice-h">🪄 Practice spell: Split the sweets</h2><p>You have 17 Bertie Bott's beans to share among 5 friends. Print how many each friend gets (whole beans) and how many are left over.</p><details><summary>Need a hint?</summary><p>Use <code class="inline">/</code> and <code class="inline">%</code>.</p></details><details><summary>Reveal the solution</summary><div class="translate" data-code-id="1"><div class="codehead"><span>C#</span><span class="code-actions"><button type="button" data-copy>Copy</button><a href="https://dotnetfiddle.net/" target="_blank" rel="noopener">Try on .NET Fiddle</a></span></div><table><thead><tr><th scope="col">Code</th><th scope="col">In English</th></tr></thead><tbody>
+<tr><td class="code">int beans = 17;</td><td class="eng">beans gets 17.</td></tr>
+<tr><td class="code">int friends = 5;</td><td class="eng">friends gets 5.</td></tr>
+<tr><td class="code">Console.WriteLine(beans / friends);</td><td class="eng">Show whole beans each: 3.</td></tr>
+<tr><td class="code">Console.WriteLine(beans % friends);</td><td class="eng">Show left over: 2.</td></tr>
+</tbody></table>
+<div class="output">3
+2</div></div></details><button type="button" class="btn secondary" data-practice-done>I tried it myself</button></section><nav class="pager" aria-label="Lesson navigation"><a class="prev" href="lesson-03.html">← Lesson 3: Strings and Characters</a><a class="next" href="lesson-05.html">Lesson 5: Forks in the Corridor: if, else if, else →</a></nav>
+</main>
+<footer><div class="inner"><div class="creatures" aria-hidden="true"><svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="36" rx="18" ry="20" fill="#8a6a45"/><ellipse cx="30" cy="40" rx="11" ry="13" fill="#d9c29a"/><path d="M14 20 L18 8 L25 18 Z M46 20 L42 8 L35 18 Z" fill="#6e5233"/><circle cx="23" cy="27" r="7" fill="#f6e7c1"/><circle cx="37" cy="27" r="7" fill="#f6e7c1"/><circle cx="23" cy="27" r="3.5" fill="#1b1b22"/><circle cx="37" cy="27" r="3.5" fill="#1b1b22"/><path d="M30 30 l-3 4 h6 z" fill="#e0a030"/></svg><svg viewBox="0 0 60 50" aria-hidden="true"><ellipse cx="30" cy="32" rx="22" ry="14" fill="#5a9a4a"/><circle cx="20" cy="18" r="7" fill="#6fb05a"/><circle cx="40" cy="18" r="7" fill="#6fb05a"/><circle cx="20" cy="18" r="3.5" fill="#1b1b22"/><circle cx="40" cy="18" r="3.5" fill="#1b1b22"/><path d="M20 36 Q30 42 40 36" stroke="#2f5a28" stroke-width="2" fill="none"/></svg><svg viewBox="0 0 30 60" aria-hidden="true"><rect x="10" y="22" width="10" height="34" rx="2" fill="#f4ead2"/><path d="M15 4 Q22 14 15 21 Q8 14 15 4Z" fill="#f6c65b"/><path d="M15 10 Q18 15 15 20 Q12 15 15 10Z" fill="#fff3c4"/></svg></div><p>Potions of Code · C# and TypeScript, explained all the way down. Taught by a cute, mostly patient Professor Snape.</p><p class="fan-note">Unofficial fan-inspired study site. Not affiliated with Warner Bros. or J.K. Rowling.</p></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

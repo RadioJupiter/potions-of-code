@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelves of Ingredients: Arrays and Lists · Potions of Code</title>
+<meta name="description" content="A cozy, Harry Potter-inspired study site that teaches C# and TypeScript from zero, explaining every word and symbol.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctext%20y%3D%2226%22%20font-size%3D%2226%22%3E%F0%9F%95%AF%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E">
+</head>
+<body data-lesson="cs-07">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="snape-explaining" viewBox="0 0 200 240">
+    <g class="snape">
+      <!-- robe body -->
+      <path d="M62 150 Q100 138 138 150 L160 232 Q100 244 40 232 Z" fill="#1b1b22" stroke="#0c0c10" stroke-width="2"/>
+      <path d="M92 150 L100 176 L108 150 Z" fill="#f4efe6"/>
+      <circle cx="100" cy="184" r="2.5" fill="#3a3a44"/><circle cx="100" cy="196" r="2.5" fill="#3a3a44"/><circle cx="100" cy="208" r="2.5" fill="#3a3a44"/>
+      <!-- left arm holding wand up -->
+      <path d="M64 156 Q40 160 34 134" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <circle cx="33" cy="130" r="8" fill="#f1d3b8"/>
+      <path d="M33 128 L22 84" stroke="#5a3a22" stroke-width="4" stroke-linecap="round"/>
+      <path d="M22 84 l-3 -6 l6 1 l1 -6 l3 5 l6 -2 l-3 5 l4 4 l-6 1 l0 5 l-4 -3 l-4 3 z" fill="#ffd76a" opacity=".9"/>
+      <!-- right arm -->
+      <path d="M136 156 Q156 176 150 196" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <circle cx="150" cy="198" r="8" fill="#f1d3b8"/>
+      <!-- cauldron -->
+      <ellipse cx="150" cy="206" rx="22" ry="6" fill="#3a3a44"/>
+      <path d="M128 206 Q130 232 150 232 Q170 232 172 206 Z" fill="#2a2a33" stroke="#111" stroke-width="1.5"/>
+      <ellipse cx="150" cy="206" rx="17" ry="4" fill="#6fcf7a"/>
+      <circle cx="146" cy="200" r="3" fill="#9be8a3" opacity=".8"/><circle cx="155" cy="196" r="2" fill="#9be8a3" opacity=".7"/>
+      <!-- hair back -->
+      <path d="M44 96 Q40 30 100 26 Q160 30 156 96 L160 170 Q146 176 138 166 L134 110 L66 110 L62 166 Q54 176 40 170 Z" fill="#141418"/>
+      <!-- neck -->
+      <rect x="90" y="128" width="20" height="22" rx="6" fill="#e8c4a6"/>
+      <!-- face -->
+      <ellipse cx="100" cy="92" rx="42" ry="44" fill="#f4d9c2"/>
+      <!-- hair curtain front -->
+      <path d="M56 92 Q52 40 100 38 Q148 40 144 92 L140 150 Q132 156 128 146 L124 84 Q112 70 100 72 Q88 70 76 84 L72 146 Q68 156 60 150 Z" fill="#141418"/>
+      <path d="M70 60 Q84 46 100 48" stroke="#34343e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- brows: one raised -->
+      <path d="M76 86 Q84 82 92 86" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M108 80 Q116 74 124 80" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- eyes -->
+      <ellipse cx="84" cy="96" rx="6" ry="7" fill="#1b1b22"/><circle cx="86" cy="93" r="2" fill="#fff"/>
+      <ellipse cx="116" cy="95" rx="6" ry="7" fill="#1b1b22"/><circle cx="118" cy="92" r="2" fill="#fff"/>
+      <!-- nose -->
+      <path d="M100 100 Q96 110 101 112" stroke="#c99b7c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- mouth: small talking -->
+      <ellipse cx="100" cy="121" rx="5" ry="4" fill="#7a3b3b"/>
+      <!-- blush -->
+      <ellipse cx="72" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".55"/><ellipse cx="128" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".55"/>
+    </g>
+  </symbol>
+
+  <symbol id="snape-why" viewBox="0 0 200 240">
+    <g class="snape">
+      <path d="M62 150 Q100 138 138 150 L160 232 Q100 244 40 232 Z" fill="#1b1b22" stroke="#0c0c10" stroke-width="2"/>
+      <path d="M92 150 L100 176 L108 150 Z" fill="#f4efe6"/>
+      <circle cx="100" cy="184" r="2.5" fill="#3a3a44"/><circle cx="100" cy="196" r="2.5" fill="#3a3a44"/><circle cx="100" cy="208" r="2.5" fill="#3a3a44"/>
+      <path d="M64 156 Q48 176 60 190" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <!-- arm to chin -->
+      <path d="M136 156 Q150 170 124 132" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <circle cx="118" cy="130" r="8" fill="#f1d3b8"/>
+      <!-- cauldron on floor -->
+      <ellipse cx="44" cy="214" rx="20" ry="5" fill="#3a3a44"/>
+      <path d="M24 214 Q26 236 44 236 Q62 236 64 214 Z" fill="#2a2a33"/>
+      <ellipse cx="44" cy="214" rx="15" ry="3.5" fill="#b58cff"/>
+      <circle cx="40" cy="207" r="2.5" fill="#d3b8ff" opacity=".8"/>
+      <path d="M44 96 Q40 30 100 26 Q160 30 156 96 L160 170 Q146 176 138 166 L134 110 L66 110 L62 166 Q54 176 40 170 Z" fill="#141418"/>
+      <rect x="90" y="128" width="20" height="22" rx="6" fill="#e8c4a6"/>
+      <ellipse cx="100" cy="92" rx="42" ry="44" fill="#f4d9c2"/>
+      <path d="M56 92 Q52 40 100 38 Q148 40 144 92 L140 150 Q132 156 128 146 L124 84 Q112 70 100 72 Q88 70 76 84 L72 146 Q68 156 60 150 Z" fill="#141418"/>
+      <path d="M70 60 Q84 46 100 48" stroke="#34343e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- brows puzzled -->
+      <path d="M76 80 Q84 76 92 82" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M108 84 Q116 80 124 84" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="84" cy="96" rx="6.5" ry="7.5" fill="#1b1b22"/><circle cx="86" cy="93" r="2.2" fill="#fff"/>
+      <ellipse cx="116" cy="96" rx="6.5" ry="7.5" fill="#1b1b22"/><circle cx="118" cy="93" r="2.2" fill="#fff"/>
+      <path d="M100 100 Q96 110 101 112" stroke="#c99b7c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M94 122 Q100 118 106 122" stroke="#7a3b3b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="72" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".55"/><ellipse cx="128" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".55"/>
+      <!-- question mark -->
+      <text x="160" y="52" font-family="Georgia, serif" font-size="34" font-weight="bold" fill="#d4af37">?</text>
+    </g>
+  </symbol>
+
+  <symbol id="snape-obviously" viewBox="0 0 200 240">
+    <g class="snape">
+      <path d="M62 150 Q100 138 138 150 L160 232 Q100 244 40 232 Z" fill="#1b1b22" stroke="#0c0c10" stroke-width="2"/>
+      <path d="M92 150 L100 176 L108 150 Z" fill="#f4efe6"/>
+      <circle cx="100" cy="184" r="2.5" fill="#3a3a44"/><circle cx="100" cy="196" r="2.5" fill="#3a3a44"/><circle cx="100" cy="208" r="2.5" fill="#3a3a44"/>
+      <!-- arms crossed -->
+      <path d="M62 160 Q100 186 140 168" stroke="#14141a" stroke-width="15" stroke-linecap="round" fill="none"/>
+      <path d="M138 160 Q100 190 60 172" stroke="#1f1f27" stroke-width="15" stroke-linecap="round" fill="none"/>
+      <ellipse cx="150" cy="222" rx="18" ry="5" fill="#3a3a44"/>
+      <path d="M132 222 Q134 238 150 238 Q166 238 168 222 Z" fill="#2a2a33"/>
+      <ellipse cx="150" cy="222" rx="13" ry="3" fill="#6fcf7a"/>
+      <path d="M44 96 Q40 30 100 26 Q160 30 156 96 L160 170 Q146 176 138 166 L134 110 L66 110 L62 166 Q54 176 40 170 Z" fill="#141418"/>
+      <rect x="90" y="128" width="20" height="22" rx="6" fill="#e8c4a6"/>
+      <ellipse cx="100" cy="92" rx="42" ry="44" fill="#f4d9c2"/>
+      <path d="M56 92 Q52 40 100 38 Q148 40 144 92 L140 150 Q132 156 128 146 L124 84 Q112 70 100 72 Q88 70 76 84 L72 146 Q68 156 60 150 Z" fill="#141418"/>
+      <path d="M70 60 Q84 46 100 48" stroke="#34343e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- flat brows -->
+      <path d="M76 86 L92 88" stroke="#141418" stroke-width="3" stroke-linecap="round"/>
+      <path d="M108 88 L124 86" stroke="#141418" stroke-width="3" stroke-linecap="round"/>
+      <!-- half-lidded eyes -->
+      <path d="M78 96 Q84 92 90 96 L90 99 Q84 103 78 99 Z" fill="#1b1b22"/>
+      <path d="M110 96 Q116 92 122 96 L122 99 Q116 103 110 99 Z" fill="#1b1b22"/>
+      <path d="M77 95 L91 95" stroke="#141418" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M109 95 L123 95" stroke="#141418" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M100 100 Q96 110 101 112" stroke="#c99b7c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M93 121 L107 121" stroke="#7a3b3b" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="72" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".45"/><ellipse cx="128" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".45"/>
+    </g>
+  </symbol>
+
+  <symbol id="snape-proud" viewBox="0 0 200 240">
+    <g class="snape">
+      <path d="M62 150 Q100 138 138 150 L160 232 Q100 244 40 232 Z" fill="#1b1b22" stroke="#0c0c10" stroke-width="2"/>
+      <path d="M92 150 L100 176 L108 150 Z" fill="#f4efe6"/>
+      <circle cx="100" cy="184" r="2.5" fill="#3a3a44"/><circle cx="100" cy="196" r="2.5" fill="#3a3a44"/><circle cx="100" cy="208" r="2.5" fill="#3a3a44"/>
+      <!-- arms folded behind / hands on hips -->
+      <path d="M64 156 Q46 170 58 186" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M136 156 Q154 170 142 186" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <circle cx="58" cy="188" r="7" fill="#f1d3b8"/><circle cx="142" cy="188" r="7" fill="#f1d3b8"/>
+      <path d="M44 96 Q40 30 100 26 Q160 30 156 96 L160 170 Q146 176 138 166 L134 110 L66 110 L62 166 Q54 176 40 170 Z" fill="#141418"/>
+      <rect x="90" y="128" width="20" height="22" rx="6" fill="#e8c4a6"/>
+      <ellipse cx="100" cy="92" rx="42" ry="44" fill="#f4d9c2"/>
+      <path d="M56 92 Q52 40 100 38 Q148 40 144 92 L140 150 Q132 156 128 146 L124 84 Q112 70 100 72 Q88 70 76 84 L72 146 Q68 156 60 150 Z" fill="#141418"/>
+      <path d="M70 60 Q84 46 100 48" stroke="#34343e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M76 84 Q84 80 92 84" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M108 84 Q116 80 124 84" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- happy closed eyes -->
+      <path d="M78 98 Q84 91 90 98" stroke="#1b1b22" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M110 98 Q116 91 122 98" stroke="#1b1b22" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M100 100 Q96 110 101 112" stroke="#c99b7c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- tiny smile, trying not to -->
+      <path d="M92 119 Q100 127 108 119" stroke="#7a3b3b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="72" cy="110" rx="7" ry="4" fill="#f2a6a0" opacity=".7"/><ellipse cx="128" cy="110" rx="7" ry="4" fill="#f2a6a0" opacity=".7"/>
+      <!-- sparkles -->
+      <path d="M30 60 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#ffd76a"/>
+      <path d="M170 80 l1.5 4.5 l4.5 1.5 l-4.5 1.5 l-1.5 4.5 l-1.5 -4.5 l-4.5 -1.5 l4.5 -1.5 z" fill="#ffd76a"/>
+      <!-- little cauldron peeking -->
+      <ellipse cx="166" cy="214" rx="18" ry="5" fill="#3a3a44"/>
+      <path d="M148 214 Q150 234 166 234 Q182 234 184 214 Z" fill="#2a2a33"/>
+      <ellipse cx="166" cy="214" rx="13" ry="3" fill="#ffd76a"/>
+    </g>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="bar"><a class="brand" href="../index.html"><span class="flame" aria-hidden="true">🕯️</span> Potions of Code</a><a class="points-pill" href="../progress.html" aria-label="House points"><span aria-hidden="true">⏳</span> <span data-house-name>Unsorted</span>: <span data-points>0</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Great Hall</a></li><li><a href="../how-code-works.html">How Code Works</a></li><li><a href="../symbols.html">Symbol Sorting Hat</a></li><li><a href="../csharp/index.html" aria-current="page">C# Dungeon</a></li><li><a href="../typescript/index.html">TypeScript Tower</a></li><li><a href="../translate.html">Translate It!</a></li><li><a href="../compare.html">C# vs TypeScript</a></li><li><a href="../spellbook.html">Spellbook</a></li><li><a href="../progress.html">House Points</a></li></ul></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="../index.html">Great Hall</a> › <a href="index.html">The C# Dungeon</a> › Shelves of Ingredients: Arrays and Lists</p><div class="lesson-head"><span class="tag cs">The C# Dungeon · Lesson 7</span></div><h1>Shelves of Ingredients: Arrays and Lists</h1><div class="snape-says explaining"><div class="portrait"><svg viewBox="0 0 200 240" role="img" aria-label="Cute chibi Professor Snape, explaining"><use href="#snape-explaining"/></svg></div><div class="bubble"><span class="who">Professor Snape</span><p>One jar holds one thing. A shelf holds many jars in a row. Arrays and lists are shelves.</p></div></div><div class="note"><strong>In this lesson you will learn:</strong><ul><li>Arrays</li><li>Indexes</li><li><code class="inline">List&lt;T&gt;</code></li></ul></div><div class="translate" data-code-id="3"><div class="codehead"><span>C#</span><span class="code-actions"><button type="button" data-copy>Copy</button><a href="https://dotnetfiddle.net/" target="_blank" rel="noopener">Try on .NET Fiddle</a></span></div><table><thead><tr><th scope="col">Code</th><th scope="col">In English</th></tr></thead><tbody>
+<tr><td class="code">string[] ingredients = { &quot;newt&quot;, &quot;ginger&quot;, &quot;fluxweed&quot; };</td><td class="eng">Make an array (a fixed-size list) of text called ingredients, holding three items.</td></tr>
+<tr><td class="code">Console.WriteLine(ingredients[0]);</td><td class="eng">Show the item at position 0 (the first): newt.</td></tr>
+<tr><td class="code">Console.WriteLine(ingredients.Length);</td><td class="eng">Show how many items: 3.</td></tr>
+<tr><td class="code">ingredients[1] = &quot;ginger root&quot;;</td><td class="eng">The item at position 1 gets “ginger root”.</td></tr>
+<tr><td class="code"> </td><td class="eng"></td></tr>
+<tr><td class="code">List&lt;string&gt; spells = new List&lt;string&gt;();</td><td class="eng">Make a new, growable list of text called spells, empty at first.</td></tr>
+<tr><td class="code">spells.Add(&quot;Lumos&quot;);</td><td class="eng">Add “Lumos” to the end of spells.</td></tr>
+<tr><td class="code">spells.Add(&quot;Expelliarmus&quot;);</td><td class="eng">Add “Expelliarmus”.</td></tr>
+<tr><td class="code">Console.WriteLine(spells.Count);</td><td class="eng">Show how many spells: 2.</td></tr>
+<tr><td class="code">foreach (string spell in spells)</td><td class="eng">For each spell in spells…</td></tr>
+<tr><td class="code">{</td><td class="eng">Start.</td></tr>
+<tr><td class="code">    Console.WriteLine(spell);</td><td class="eng">    Show it.</td></tr>
+<tr><td class="code">}</td><td class="eng">End.</td></tr>
+</tbody></table>
+<div class="output">newt
+3
+2
+Lumos
+Expelliarmus</div></div><section class="term" id="term-array" aria-labelledby="term-array-h"><h3 id="term-array-h">Array</h3><div class="facet why-name"><h4>📜 Where the word comes from</h4><p>From Old French <em>areer</em>, “to arrange in order”. An array is an ordered row of values of the same type, stored side by side.</p></div><div class="facet kid"><h4>🧸 Like you are five</h4><p>A row of numbered lockers, all the same size. Locker 0, locker 1, locker 2.</p></div><div class="facet hogwarts"><h4>🏰 At Hogwarts</h4><p>A shelf of identical jars in a row, each with a position number.</p></div></section>
+<section class="term" id="term-index" aria-labelledby="term-index-h"><h3 id="term-index-h">Index</h3><div class="facet why-name"><h4>📜 Where the word comes from</h4><p>Latin <em>index</em>, “forefinger, pointer”, from <em>indicare</em>, to point out. An index points to a position in a list. Plural: indexes or indices.</p></div><div class="facet kid"><h4>🧸 Like you are five</h4><p>The number on a locker door that tells you which one.</p></div><div class="facet hogwarts"><h4>🏰 At Hogwarts</h4><p>The number under each jar on the shelf.</p></div></section>
+<section class="term" id="term-list" aria-labelledby="term-list-h"><h3 id="term-list-h">List</h3><div class="facet why-name"><h4>📜 Where the word comes from</h4><p>From Old English, a strip or border, later a series of items written down. In C#, <code class="inline">List&lt;T&gt;</code> is a list that can grow and shrink.</p></div><div class="facet kid"><h4>🧸 Like you are five</h4><p>A shopping list you can keep adding to.</p></div><div class="facet hogwarts"><h4>🏰 At Hogwarts</h4><p>A supply list that grows as you remember more ingredients.</p></div></section><details class="why"><summary>But why? What does the <code class="inline">&lt;string&gt;</code>in <code class="inline">List&lt;string&gt;</code>mean?</summary><p>It says what kind of item the list holds. <code class="inline">List&lt;string&gt;</code>is a list of strings; <code class="inline">List&lt;int&gt;</code>is a list of whole numbers. The angle brackets hold a type. This is called generics, explained in lesson 11.</p></details>
+<details class="why"><summary>But why? Why <code class="inline">new List&lt;string&gt;()</code>?</summary><p><code class="inline">new</code>makes a new object. The parentheses <code class="inline">()</code>call the list's constructor, the setup step. Here it makes an empty list.</p></details>
+<details class="why"><summary>But why? Array or List?</summary><p>An array has a fixed size chosen when it is made. A List can grow with <code class="inline">Add</code>and shrink with <code class="inline">Remove</code>. For games, Lists are often easier, for example an inventory.</p></details>
+<details class="why"><summary>But why? What happens if I ask for <code class="inline">ingredients[5]</code>when there are only 3 items?</summary><p>The program crashes while running with an “IndexOutOfRangeException”. An exception is an error that happens while the program runs. Lesson 11 explains exceptions.</p></details><h2>Before you go</h2><div class="snape-says proud"><div class="portrait"><svg viewBox="0 0 200 240" role="img" aria-label="Cute chibi Professor Snape, looking secretly proud"><use href="#snape-proud"/></svg></div><div class="bubble"><span class="who">Professor Snape</span><p>Arrays and lists hold many values in order, counted from 0.</p></div></div><section aria-labelledby="quiz-h"><h2 id="quiz-h">🧪 Quiz: test your potion</h2><div class="quiz">
+<fieldset><legend>1. What is the index of the first item?</legend>
+<label><input type="radio" name="cs-07-q0" value="0"> <span>1</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>Lists count from 0.</p>
+<label><input type="radio" name="cs-07-q0" value="1" data-correct> <span>0</span></label>
+<p class="explain" hidden><strong>Correct. </strong>Yes, the first item is 0 steps from the start.</p>
+<label><input type="radio" name="cs-07-q0" value="2"> <span>-1</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>-1 is not a valid position.</p></fieldset>
+<fieldset><legend>2. What is the main difference between an array and a <code class="inline">List</code>?</legend>
+<label><input type="radio" name="cs-07-q1" value="0" data-correct> <span>A List can grow and shrink; an array has a fixed size.</span></label>
+<p class="explain" hidden><strong>Correct. </strong>Yes.</p>
+<label><input type="radio" name="cs-07-q1" value="1"> <span>An array can hold text; a List cannot.</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>Both can hold text.</p>
+<label><input type="radio" name="cs-07-q1" value="2"> <span>There is no difference.</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>Their sizes behave differently.</p></fieldset>
+<fieldset><legend>3. Which tells you how many items a <code class="inline">List&lt;string&gt;</code> has?</legend>
+<label><input type="radio" name="cs-07-q2" value="0"> <span><code class="inline">.Length</code></span></label>
+<p class="explain" hidden><strong>Not this one. </strong>Arrays and strings use Length; List uses Count.</p>
+<label><input type="radio" name="cs-07-q2" value="1" data-correct> <span><code class="inline">.Count</code></span></label>
+<p class="explain" hidden><strong>Correct. </strong>Yes.</p>
+<label><input type="radio" name="cs-07-q2" value="2"> <span><code class="inline">.Size()</code></span></label>
+<p class="explain" hidden><strong>Not this one. </strong>C# lists do not have Size().</p></fieldset>
+<button type="button" class="btn" data-check-quiz>Check my answers</button><p class="quiz-result" role="status" tabindex="-1"></p></div></section><section class="practice" data-practice aria-labelledby="practice-h"><h2 id="practice-h">🪄 Practice spell: Inventory</h2><p>Make a <code class="inline">List&lt;string&gt;</code> inventory, add “wand”, “cloak” and “map”, then print how many items it has and each item.</p><details><summary>Reveal the solution</summary><div class="translate" data-code-id="0"><div class="codehead"><span>C#</span><span class="code-actions"><button type="button" data-copy>Copy</button><a href="https://dotnetfiddle.net/" target="_blank" rel="noopener">Try on .NET Fiddle</a></span></div><table><thead><tr><th scope="col">Code</th><th scope="col">In English</th></tr></thead><tbody>
+<tr><td class="code">List&lt;string&gt; inventory = new List&lt;string&gt;();</td><td class="eng">Make an empty list of text called inventory.</td></tr>
+<tr><td class="code">inventory.Add(&quot;wand&quot;);</td><td class="eng">Add wand.</td></tr>
+<tr><td class="code">inventory.Add(&quot;cloak&quot;);</td><td class="eng">Add cloak.</td></tr>
+<tr><td class="code">inventory.Add(&quot;map&quot;);</td><td class="eng">Add map.</td></tr>
+<tr><td class="code">Console.WriteLine(inventory.Count);</td><td class="eng">Show 3.</td></tr>
+<tr><td class="code">foreach (string item in inventory)</td><td class="eng">For each item in inventory…</td></tr>
+<tr><td class="code">{</td><td class="eng">Start.</td></tr>
+<tr><td class="code">    Console.WriteLine(item);</td><td class="eng">    Show the item.</td></tr>
+<tr><td class="code">}</td><td class="eng">End.</td></tr>
+</tbody></table>
+<div class="output">3
+wand
+cloak
+map</div></div></details><button type="button" class="btn secondary" data-practice-done>I tried it myself</button></section><nav class="pager" aria-label="Lesson navigation"><a class="prev" href="lesson-06.html">← Lesson 6: Stirring Again and Again: Loops</a><a class="next" href="lesson-08.html">Lesson 8: Recipes: Methods →</a></nav>
+</main>
+<footer><div class="inner"><div class="creatures" aria-hidden="true"><svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="36" rx="18" ry="20" fill="#8a6a45"/><ellipse cx="30" cy="40" rx="11" ry="13" fill="#d9c29a"/><path d="M14 20 L18 8 L25 18 Z M46 20 L42 8 L35 18 Z" fill="#6e5233"/><circle cx="23" cy="27" r="7" fill="#f6e7c1"/><circle cx="37" cy="27" r="7" fill="#f6e7c1"/><circle cx="23" cy="27" r="3.5" fill="#1b1b22"/><circle cx="37" cy="27" r="3.5" fill="#1b1b22"/><path d="M30 30 l-3 4 h6 z" fill="#e0a030"/></svg><svg viewBox="0 0 60 50" aria-hidden="true"><ellipse cx="30" cy="32" rx="22" ry="14" fill="#5a9a4a"/><circle cx="20" cy="18" r="7" fill="#6fb05a"/><circle cx="40" cy="18" r="7" fill="#6fb05a"/><circle cx="20" cy="18" r="3.5" fill="#1b1b22"/><circle cx="40" cy="18" r="3.5" fill="#1b1b22"/><path d="M20 36 Q30 42 40 36" stroke="#2f5a28" stroke-width="2" fill="none"/></svg><svg viewBox="0 0 30 60" aria-hidden="true"><rect x="10" y="22" width="10" height="34" rx="2" fill="#f4ead2"/><path d="M15 4 Q22 14 15 21 Q8 14 15 4Z" fill="#f6c65b"/><path d="M15 10 Q18 15 15 20 Q12 15 15 10Z" fill="#fff3c4"/></svg></div><p>Potions of Code · C# and TypeScript, explained all the way down. Taught by a cute, mostly patient Professor Snape.</p><p class="fan-note">Unofficial fan-inspired study site. Not affiliated with Warner Bros. or J.K. Rowling.</p></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

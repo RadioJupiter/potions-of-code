@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is JavaScript? · Potions of Code</title>
+<meta name="description" content="A cozy, Harry Potter-inspired study site that teaches C# and TypeScript from zero, explaining every word and symbol.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctext%20y%3D%2226%22%20font-size%3D%2226%22%3E%F0%9F%95%AF%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E">
+</head>
+<body data-lesson="ts-01">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="snape-explaining" viewBox="0 0 200 240">
+    <g class="snape">
+      <!-- robe body -->
+      <path d="M62 150 Q100 138 138 150 L160 232 Q100 244 40 232 Z" fill="#1b1b22" stroke="#0c0c10" stroke-width="2"/>
+      <path d="M92 150 L100 176 L108 150 Z" fill="#f4efe6"/>
+      <circle cx="100" cy="184" r="2.5" fill="#3a3a44"/><circle cx="100" cy="196" r="2.5" fill="#3a3a44"/><circle cx="100" cy="208" r="2.5" fill="#3a3a44"/>
+      <!-- left arm holding wand up -->
+      <path d="M64 156 Q40 160 34 134" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <circle cx="33" cy="130" r="8" fill="#f1d3b8"/>
+      <path d="M33 128 L22 84" stroke="#5a3a22" stroke-width="4" stroke-linecap="round"/>
+      <path d="M22 84 l-3 -6 l6 1 l1 -6 l3 5 l6 -2 l-3 5 l4 4 l-6 1 l0 5 l-4 -3 l-4 3 z" fill="#ffd76a" opacity=".9"/>
+      <!-- right arm -->
+      <path d="M136 156 Q156 176 150 196" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <circle cx="150" cy="198" r="8" fill="#f1d3b8"/>
+      <!-- cauldron -->
+      <ellipse cx="150" cy="206" rx="22" ry="6" fill="#3a3a44"/>
+      <path d="M128 206 Q130 232 150 232 Q170 232 172 206 Z" fill="#2a2a33" stroke="#111" stroke-width="1.5"/>
+      <ellipse cx="150" cy="206" rx="17" ry="4" fill="#6fcf7a"/>
+      <circle cx="146" cy="200" r="3" fill="#9be8a3" opacity=".8"/><circle cx="155" cy="196" r="2" fill="#9be8a3" opacity=".7"/>
+      <!-- hair back -->
+      <path d="M44 96 Q40 30 100 26 Q160 30 156 96 L160 170 Q146 176 138 166 L134 110 L66 110 L62 166 Q54 176 40 170 Z" fill="#141418"/>
+      <!-- neck -->
+      <rect x="90" y="128" width="20" height="22" rx="6" fill="#e8c4a6"/>
+      <!-- face -->
+      <ellipse cx="100" cy="92" rx="42" ry="44" fill="#f4d9c2"/>
+      <!-- hair curtain front -->
+      <path d="M56 92 Q52 40 100 38 Q148 40 144 92 L140 150 Q132 156 128 146 L124 84 Q112 70 100 72 Q88 70 76 84 L72 146 Q68 156 60 150 Z" fill="#141418"/>
+      <path d="M70 60 Q84 46 100 48" stroke="#34343e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- brows: one raised -->
+      <path d="M76 86 Q84 82 92 86" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M108 80 Q116 74 124 80" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- eyes -->
+      <ellipse cx="84" cy="96" rx="6" ry="7" fill="#1b1b22"/><circle cx="86" cy="93" r="2" fill="#fff"/>
+      <ellipse cx="116" cy="95" rx="6" ry="7" fill="#1b1b22"/><circle cx="118" cy="92" r="2" fill="#fff"/>
+      <!-- nose -->
+      <path d="M100 100 Q96 110 101 112" stroke="#c99b7c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- mouth: small talking -->
+      <ellipse cx="100" cy="121" rx="5" ry="4" fill="#7a3b3b"/>
+      <!-- blush -->
+      <ellipse cx="72" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".55"/><ellipse cx="128" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".55"/>
+    </g>
+  </symbol>
+
+  <symbol id="snape-why" viewBox="0 0 200 240">
+    <g class="snape">
+      <path d="M62 150 Q100 138 138 150 L160 232 Q100 244 40 232 Z" fill="#1b1b22" stroke="#0c0c10" stroke-width="2"/>
+      <path d="M92 150 L100 176 L108 150 Z" fill="#f4efe6"/>
+      <circle cx="100" cy="184" r="2.5" fill="#3a3a44"/><circle cx="100" cy="196" r="2.5" fill="#3a3a44"/><circle cx="100" cy="208" r="2.5" fill="#3a3a44"/>
+      <path d="M64 156 Q48 176 60 190" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <!-- arm to chin -->
+      <path d="M136 156 Q150 170 124 132" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <circle cx="118" cy="130" r="8" fill="#f1d3b8"/>
+      <!-- cauldron on floor -->
+      <ellipse cx="44" cy="214" rx="20" ry="5" fill="#3a3a44"/>
+      <path d="M24 214 Q26 236 44 236 Q62 236 64 214 Z" fill="#2a2a33"/>
+      <ellipse cx="44" cy="214" rx="15" ry="3.5" fill="#b58cff"/>
+      <circle cx="40" cy="207" r="2.5" fill="#d3b8ff" opacity=".8"/>
+      <path d="M44 96 Q40 30 100 26 Q160 30 156 96 L160 170 Q146 176 138 166 L134 110 L66 110 L62 166 Q54 176 40 170 Z" fill="#141418"/>
+      <rect x="90" y="128" width="20" height="22" rx="6" fill="#e8c4a6"/>
+      <ellipse cx="100" cy="92" rx="42" ry="44" fill="#f4d9c2"/>
+      <path d="M56 92 Q52 40 100 38 Q148 40 144 92 L140 150 Q132 156 128 146 L124 84 Q112 70 100 72 Q88 70 76 84 L72 146 Q68 156 60 150 Z" fill="#141418"/>
+      <path d="M70 60 Q84 46 100 48" stroke="#34343e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- brows puzzled -->
+      <path d="M76 80 Q84 76 92 82" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M108 84 Q116 80 124 84" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="84" cy="96" rx="6.5" ry="7.5" fill="#1b1b22"/><circle cx="86" cy="93" r="2.2" fill="#fff"/>
+      <ellipse cx="116" cy="96" rx="6.5" ry="7.5" fill="#1b1b22"/><circle cx="118" cy="93" r="2.2" fill="#fff"/>
+      <path d="M100 100 Q96 110 101 112" stroke="#c99b7c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M94 122 Q100 118 106 122" stroke="#7a3b3b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="72" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".55"/><ellipse cx="128" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".55"/>
+      <!-- question mark -->
+      <text x="160" y="52" font-family="Georgia, serif" font-size="34" font-weight="bold" fill="#d4af37">?</text>
+    </g>
+  </symbol>
+
+  <symbol id="snape-obviously" viewBox="0 0 200 240">
+    <g class="snape">
+      <path d="M62 150 Q100 138 138 150 L160 232 Q100 244 40 232 Z" fill="#1b1b22" stroke="#0c0c10" stroke-width="2"/>
+      <path d="M92 150 L100 176 L108 150 Z" fill="#f4efe6"/>
+      <circle cx="100" cy="184" r="2.5" fill="#3a3a44"/><circle cx="100" cy="196" r="2.5" fill="#3a3a44"/><circle cx="100" cy="208" r="2.5" fill="#3a3a44"/>
+      <!-- arms crossed -->
+      <path d="M62 160 Q100 186 140 168" stroke="#14141a" stroke-width="15" stroke-linecap="round" fill="none"/>
+      <path d="M138 160 Q100 190 60 172" stroke="#1f1f27" stroke-width="15" stroke-linecap="round" fill="none"/>
+      <ellipse cx="150" cy="222" rx="18" ry="5" fill="#3a3a44"/>
+      <path d="M132 222 Q134 238 150 238 Q166 238 168 222 Z" fill="#2a2a33"/>
+      <ellipse cx="150" cy="222" rx="13" ry="3" fill="#6fcf7a"/>
+      <path d="M44 96 Q40 30 100 26 Q160 30 156 96 L160 170 Q146 176 138 166 L134 110 L66 110 L62 166 Q54 176 40 170 Z" fill="#141418"/>
+      <rect x="90" y="128" width="20" height="22" rx="6" fill="#e8c4a6"/>
+      <ellipse cx="100" cy="92" rx="42" ry="44" fill="#f4d9c2"/>
+      <path d="M56 92 Q52 40 100 38 Q148 40 144 92 L140 150 Q132 156 128 146 L124 84 Q112 70 100 72 Q88 70 76 84 L72 146 Q68 156 60 150 Z" fill="#141418"/>
+      <path d="M70 60 Q84 46 100 48" stroke="#34343e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- flat brows -->
+      <path d="M76 86 L92 88" stroke="#141418" stroke-width="3" stroke-linecap="round"/>
+      <path d="M108 88 L124 86" stroke="#141418" stroke-width="3" stroke-linecap="round"/>
+      <!-- half-lidded eyes -->
+      <path d="M78 96 Q84 92 90 96 L90 99 Q84 103 78 99 Z" fill="#1b1b22"/>
+      <path d="M110 96 Q116 92 122 96 L122 99 Q116 103 110 99 Z" fill="#1b1b22"/>
+      <path d="M77 95 L91 95" stroke="#141418" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M109 95 L123 95" stroke="#141418" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M100 100 Q96 110 101 112" stroke="#c99b7c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M93 121 L107 121" stroke="#7a3b3b" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="72" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".45"/><ellipse cx="128" cy="110" rx="6" ry="3.5" fill="#f2a6a0" opacity=".45"/>
+    </g>
+  </symbol>
+
+  <symbol id="snape-proud" viewBox="0 0 200 240">
+    <g class="snape">
+      <path d="M62 150 Q100 138 138 150 L160 232 Q100 244 40 232 Z" fill="#1b1b22" stroke="#0c0c10" stroke-width="2"/>
+      <path d="M92 150 L100 176 L108 150 Z" fill="#f4efe6"/>
+      <circle cx="100" cy="184" r="2.5" fill="#3a3a44"/><circle cx="100" cy="196" r="2.5" fill="#3a3a44"/><circle cx="100" cy="208" r="2.5" fill="#3a3a44"/>
+      <!-- arms folded behind / hands on hips -->
+      <path d="M64 156 Q46 170 58 186" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M136 156 Q154 170 142 186" stroke="#1b1b22" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <circle cx="58" cy="188" r="7" fill="#f1d3b8"/><circle cx="142" cy="188" r="7" fill="#f1d3b8"/>
+      <path d="M44 96 Q40 30 100 26 Q160 30 156 96 L160 170 Q146 176 138 166 L134 110 L66 110 L62 166 Q54 176 40 170 Z" fill="#141418"/>
+      <rect x="90" y="128" width="20" height="22" rx="6" fill="#e8c4a6"/>
+      <ellipse cx="100" cy="92" rx="42" ry="44" fill="#f4d9c2"/>
+      <path d="M56 92 Q52 40 100 38 Q148 40 144 92 L140 150 Q132 156 128 146 L124 84 Q112 70 100 72 Q88 70 76 84 L72 146 Q68 156 60 150 Z" fill="#141418"/>
+      <path d="M70 60 Q84 46 100 48" stroke="#34343e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M76 84 Q84 80 92 84" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M108 84 Q116 80 124 84" stroke="#141418" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- happy closed eyes -->
+      <path d="M78 98 Q84 91 90 98" stroke="#1b1b22" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M110 98 Q116 91 122 98" stroke="#1b1b22" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M100 100 Q96 110 101 112" stroke="#c99b7c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- tiny smile, trying not to -->
+      <path d="M92 119 Q100 127 108 119" stroke="#7a3b3b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="72" cy="110" rx="7" ry="4" fill="#f2a6a0" opacity=".7"/><ellipse cx="128" cy="110" rx="7" ry="4" fill="#f2a6a0" opacity=".7"/>
+      <!-- sparkles -->
+      <path d="M30 60 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#ffd76a"/>
+      <path d="M170 80 l1.5 4.5 l4.5 1.5 l-4.5 1.5 l-1.5 4.5 l-1.5 -4.5 l-4.5 -1.5 l4.5 -1.5 z" fill="#ffd76a"/>
+      <!-- little cauldron peeking -->
+      <ellipse cx="166" cy="214" rx="18" ry="5" fill="#3a3a44"/>
+      <path d="M148 214 Q150 234 166 234 Q182 234 184 214 Z" fill="#2a2a33"/>
+      <ellipse cx="166" cy="214" rx="13" ry="3" fill="#ffd76a"/>
+    </g>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="bar"><a class="brand" href="../index.html"><span class="flame" aria-hidden="true">🕯️</span> Potions of Code</a><a class="points-pill" href="../progress.html" aria-label="House points"><span aria-hidden="true">⏳</span> <span data-house-name>Unsorted</span>: <span data-points>0</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Great Hall</a></li><li><a href="../how-code-works.html">How Code Works</a></li><li><a href="../symbols.html">Symbol Sorting Hat</a></li><li><a href="../csharp/index.html">C# Dungeon</a></li><li><a href="../typescript/index.html" aria-current="page">TypeScript Tower</a></li><li><a href="../translate.html">Translate It!</a></li><li><a href="../compare.html">C# vs TypeScript</a></li><li><a href="../spellbook.html">Spellbook</a></li><li><a href="../progress.html">House Points</a></li></ul></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="../index.html">Great Hall</a> › <a href="index.html">The TypeScript Tower</a> › What Is JavaScript?</p><div class="lesson-head"><span class="tag ts">The TypeScript Tower · Lesson 1</span></div><h1>What Is JavaScript?</h1><div class="snape-says explaining"><div class="portrait"><svg viewBox="0 0 200 240" role="img" aria-label="Cute chibi Professor Snape, explaining"><use href="#snape-explaining"/></svg></div><div class="bubble"><span class="who">Professor Snape</span><p>Before TypeScript, JavaScript. TypeScript is JavaScript with extra rules, so we begin with the language underneath.</p></div></div><div class="note"><strong>In this lesson you will learn:</strong><ul><li>What JavaScript is and where it came from</li><li>How to print a message</li><li>Statements and semicolons</li></ul></div><div class="translate" data-code-id="4"><div class="codehead"><span>JavaScript</span><span class="code-actions"><button type="button" data-copy>Copy</button><a href="https://www.typescriptlang.org/play/#code/PTAEFkE9QMwSwE4GcAuoBSBDAbpgygMYJwAOKAUAQPYB2SVANgKYB0DVA5gBQBEAEkwbsANKD6cA7pgQokAQh4BKANxA" target="_blank" rel="noopener">Open in TypeScript Playground</a></span></div><table><thead><tr><th scope="col">Code</th><th scope="col">In English</th></tr></thead><tbody>
+<tr><td class="code">// My first JavaScript</td><td class="eng">A comment for humans, ignored by the computer.</td></tr>
+<tr><td class="code">console.log(&quot;Hello, Hogwarts!&quot;);</td><td class="eng">Ask the console to log (print) the text “Hello, Hogwarts!”.</td></tr>
+</tbody></table>
+<div class="output">Hello, Hogwarts!</div></div><section class="term" id="term-javascript" aria-labelledby="term-javascript-h"><h3 id="term-javascript-h">JavaScript</h3><div class="facet why-name"><h4>📜 Where the word comes from</h4><p>Created in 1995 by Brendan Eich at Netscape. It was first called Mocha, then LiveScript, and renamed JavaScript, partly to benefit from the popularity of Sun's Java language. Despite the name, JavaScript and Java are different languages.</p></div><div class="facet kid"><h4>🧸 Like you are five</h4><p>The language that makes web pages do things: buttons react, pictures move, forms check your answers.</p></div><div class="facet hogwarts"><h4>🏰 At Hogwarts</h4><p>The magic that makes the moving portraits move. HTML is the painting; JavaScript is what makes it wave.</p></div></section>
+<section class="term" id="term-console-log" aria-labelledby="term-console-log-h"><h3 id="term-console-log-h">console.log</h3><div class="facet why-name"><h4>📜 Where the word comes from</h4><p>console is the panel where messages appear, like a machine's control console. log comes from a ship's logbook, a written record. console.log writes a message into that record.</p></div><div class="facet kid"><h4>🧸 Like you are five</h4><p>Writing a note in a diary that you can look at later.</p></div><div class="facet hogwarts"><h4>🏰 At Hogwarts</h4><p>Writing on the classroom blackboard.</p></div><div class="table-wrap"><table class="breakdown"><caption>Every symbol, explained</caption><thead><tr><th scope="col">Piece</th><th scope="col">What it is called</th><th scope="col">Why it is there</th></tr></thead><tbody>
+<tr><td data-label="Piece"><code>console</code></td><td data-label="Called">built-in object</td><td data-label="Why">The place where printed messages go.</td></tr>
+<tr><td data-label="Piece"><code>.</code></td><td data-label="Called">dot</td><td data-label="Why">“'s”: console's log.</td></tr>
+<tr><td data-label="Piece"><code>log</code></td><td data-label="Called">method</td><td data-label="Why">Print a message.</td></tr>
+<tr><td data-label="Piece"><code>(&quot;Hello, Hogwarts!&quot;)</code></td><td data-label="Called">argument in parentheses</td><td data-label="Why">The message to print.</td></tr>
+<tr><td data-label="Piece"><code>;</code></td><td data-label="Called">semicolon</td><td data-label="Why">Ends the statement. In JavaScript semicolons are often optional, but writing them is clear and safe.</td></tr>
+</tbody></table></div></section>
+<section class="term" id="term-script" aria-labelledby="term-script-h"><h3 id="term-script-h">Script</h3><div class="facet why-name"><h4>📜 Where the word comes from</h4><p>From Latin <em>scriptum</em>, “something written”. A script is a program, often a short one, run by another program such as a browser.</p></div><div class="facet kid"><h4>🧸 Like you are five</h4><p>A script like an actor's script: written instructions to follow.</p></div><div class="facet hogwarts"><h4>🏰 At Hogwarts</h4><p>A written set of instructions for a spell.</p></div></section><details class="why"><summary>But why? Where does JavaScript run?</summary><p>In every web browser, and also outside browsers in Node.js, a program that runs JavaScript on your computer. Deno and Bun also run JavaScript.</p></details>
+<details class="why"><summary>But why? Is JavaScript compiled or interpreted?</summary><p>Browsers traditionally interpreted it, and modern engines also compile it to machine code as it runs (JIT). See “How Computers and Code Work”.</p></details>
+<details class="why"><summary>But why? Why do some JavaScript examples have no semicolons?</summary><p>JavaScript can often guess where a statement ends, a feature called automatic semicolon insertion. It sometimes guesses wrong, so many programmers write semicolons anyway.</p></details><h2>Before you go</h2><div class="snape-says proud"><div class="portrait"><svg viewBox="0 0 200 240" role="img" aria-label="Cute chibi Professor Snape, looking secretly proud"><use href="#snape-proud"/></svg></div><div class="bubble"><span class="who">Professor Snape</span><p>JavaScript runs the web. console.log prints messages.</p></div></div><section aria-labelledby="quiz-h"><h2 id="quiz-h">🧪 Quiz: test your potion</h2><div class="quiz">
+<fieldset><legend>1. Is JavaScript the same as Java?</legend>
+<label><input type="radio" name="ts-01-q0" value="0" data-correct> <span>No, they are different languages.</span></label>
+<p class="explain" hidden><strong>Correct. </strong>Yes. The names are similar for historical marketing reasons.</p>
+<label><input type="radio" name="ts-01-q0" value="1"> <span>Yes.</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>They are different languages.</p>
+<label><input type="radio" name="ts-01-q0" value="2"> <span>JavaScript is a newer version of Java.</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>No.</p></fieldset>
+<fieldset><legend>2. What does <code class="inline">console.log</code> do?</legend>
+<label><input type="radio" name="ts-01-q1" value="0" data-correct> <span>Prints a message to the console.</span></label>
+<p class="explain" hidden><strong>Correct. </strong>Yes.</p>
+<label><input type="radio" name="ts-01-q1" value="1"> <span>Saves a file.</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>It only prints.</p>
+<label><input type="radio" name="ts-01-q1" value="2"> <span>Draws a log.</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>No.</p></fieldset>
+<fieldset><legend>3. Where was JavaScript created?</legend>
+<label><input type="radio" name="ts-01-q2" value="0" data-correct> <span>At Netscape, in 1995.</span></label>
+<p class="explain" hidden><strong>Correct. </strong>Yes, by Brendan Eich.</p>
+<label><input type="radio" name="ts-01-q2" value="1"> <span>At Microsoft, in 2012.</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>That is TypeScript.</p>
+<label><input type="radio" name="ts-01-q2" value="2"> <span>At Microsoft, in 2000.</span></label>
+<p class="explain" hidden><strong>Not this one. </strong>That is C#.</p></fieldset>
+<button type="button" class="btn" data-check-quiz>Check my answers</button><p class="quiz-result" role="status" tabindex="-1"></p></div></section><section class="practice" data-practice aria-labelledby="practice-h"><h2 id="practice-h">🪄 Practice spell: Two messages</h2><p>Print your name, then print “I am learning JavaScript.”</p><details><summary>Reveal the solution</summary><div class="translate" data-code-id="0"><div class="codehead"><span>JavaScript</span><span class="code-actions"><button type="button" data-copy>Copy</button><a href="https://www.typescriptlang.org/play/#code/MYewdgziA2CmB00QHMAUAiAgmZtroEoBuAKFEhgSTXQEkACAQwFt65GAnMASx3oClGAN0YBlYB24AHAC7xCRIA" target="_blank" rel="noopener">Open in TypeScript Playground</a></span></div><table><thead><tr><th scope="col">Code</th><th scope="col">In English</th></tr></thead><tbody>
+<tr><td class="code">console.log(&quot;Angel&quot;);</td><td class="eng">Print Angel.</td></tr>
+<tr><td class="code">console.log(&quot;I am learning JavaScript.&quot;);</td><td class="eng">Print I am learning JavaScript.</td></tr>
+</tbody></table>
+<div class="output">Angel
+I am learning JavaScript.</div></div></details><button type="button" class="btn secondary" data-practice-done>I tried it myself</button></section><nav class="pager" aria-label="Lesson navigation"><a class="prev" href="../symbols.html">← Symbol Sorting Hat</a><a class="next" href="lesson-02.html">Lesson 2: Why TypeScript? →</a></nav>
+</main>
+<footer><div class="inner"><div class="creatures" aria-hidden="true"><svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="36" rx="18" ry="20" fill="#8a6a45"/><ellipse cx="30" cy="40" rx="11" ry="13" fill="#d9c29a"/><path d="M14 20 L18 8 L25 18 Z M46 20 L42 8 L35 18 Z" fill="#6e5233"/><circle cx="23" cy="27" r="7" fill="#f6e7c1"/><circle cx="37" cy="27" r="7" fill="#f6e7c1"/><circle cx="23" cy="27" r="3.5" fill="#1b1b22"/><circle cx="37" cy="27" r="3.5" fill="#1b1b22"/><path d="M30 30 l-3 4 h6 z" fill="#e0a030"/></svg><svg viewBox="0 0 60 50" aria-hidden="true"><ellipse cx="30" cy="32" rx="22" ry="14" fill="#5a9a4a"/><circle cx="20" cy="18" r="7" fill="#6fb05a"/><circle cx="40" cy="18" r="7" fill="#6fb05a"/><circle cx="20" cy="18" r="3.5" fill="#1b1b22"/><circle cx="40" cy="18" r="3.5" fill="#1b1b22"/><path d="M20 36 Q30 42 40 36" stroke="#2f5a28" stroke-width="2" fill="none"/></svg><svg viewBox="0 0 30 60" aria-hidden="true"><rect x="10" y="22" width="10" height="34" rx="2" fill="#f4ead2"/><path d="M15 4 Q22 14 15 21 Q8 14 15 4Z" fill="#f6c65b"/><path d="M15 10 Q18 15 15 20 Q12 15 15 10Z" fill="#fff3c4"/></svg></div><p>Potions of Code · C# and TypeScript, explained all the way down. Taught by a cute, mostly patient Professor Snape.</p><p class="fan-note">Unofficial fan-inspired study site. Not affiliated with Warner Bros. or J.K. Rowling.</p></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
